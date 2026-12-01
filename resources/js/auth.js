@@ -1,39 +1,39 @@
-import axios from 'axios'
+import axios from 'axios';
 
-axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest'
-axios.defaults.withCredentials = true
+let cachedUser = undefined;
 
-const csrfToken = document
-    .querySelector('meta[name="csrf-token"]')
-    ?.getAttribute('content')
+export async function getUser(force = false) {
+    if (cachedUser !== undefined && !force) {
+        return cachedUser;
+    }
 
-if (csrfToken) {
-    axios.defaults.headers.common['X-CSRF-TOKEN'] = csrfToken
-}
-
-export async function getUser() {
     try {
-        const response = await axios.get('/user')
-        return response.data.user
+        const response = await axios.get('/user');
+        cachedUser = response.data.user;
     } catch (error) {
         if (error.response?.status === 401) {
-            return null
+            cachedUser = null;
+        } else {
+            throw error;
         }
-
-        throw error
     }
+
+    return cachedUser;
 }
 
 export async function register(values) {
-    const response = await axios.post('/register', values)
-    return response.data.user
+    const response = await axios.post('/register', values);
+    cachedUser = response.data.user;
+    return cachedUser;
 }
 
 export async function login(values) {
-    const response = await axios.post('/login', values)
-    return response.data.user
+    const response = await axios.post('/login', values);
+    cachedUser = response.data.user;
+    return cachedUser;
 }
 
 export async function logout() {
-    await axios.post('/logout')
+    await axios.post('/logout');
+    cachedUser = null;
 }

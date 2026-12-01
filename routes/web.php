@@ -31,4 +31,5 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/api/shared/{shareToken}', [WishlistController::class, 'publicByToken']);
 
-Route::view('/', 'app');  // temporary
+Route::view('/{any}', 'app')
+    ->where('any', '^(?!api(?:/|$)).*$');
