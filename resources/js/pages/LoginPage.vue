@@ -5,12 +5,15 @@ import { login } from '../auth';
 
 const route = useRoute();
 const router = useRouter();
+
 const email = ref('');
 const password = ref('');
 const errors = ref({});
+const submitting = ref(false);
 
 async function submit() {
     errors.value = {};
+    submitting.value = true;
 
     try {
         await login({
@@ -20,25 +23,75 @@ async function submit() {
 
         await router.replace(route.query.redirect || { name: 'dashboard' });
     } catch (error) {
-        if (error.response?.status === 422) {
-            errors.value = error.response.data.errors || {};
-        } else {
-            errors.value = { form: ['Unable to login.'] };
-        }
+        errors.value = error.response?.status === 422
+            ? (error.response.data.errors || {})
+            : { form: ['Unable to login. Please try again.'] };
+    } finally {
+        submitting.value = false;
     }
 }
 </script>
 
 <template>
-    <h1>Login</h1>
+    <main class="mx-auto max-w-md px-4 py-16 sm:px-6">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <h1 class="text-3xl font-bold text-slate-950">Welcome back</h1>
 
-    <form @submit.prevent="submit">
-        <input v-model="email" type="email" placeholder="Email" required>
-        <p v-for="message in errors.email" :key="message">{{ message }}</p>
+            <form class="mt-6 space-y-5" @submit.prevent="submit">
+                <div>
+                    <label class="mb-2 block text-sm font-semibold text-slate-700" for="email">
+                        Email
+                    </label>
 
-        <input v-model="password" type="password" placeholder="Password" required>
+                    <input
+                        id="email"
+                        v-model="email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                    >
 
-        <button type="submit">Login</button>
-        <p v-for="message in errors.form" :key="message">{{ message }}</p>
-    </form>
+                    <p
+                        v-for="message in errors.email"
+                        :key="message"
+                        class="mt-1 text-sm text-red-600"
+                    >
+                        {{ message }}
+                    </p>
+                </div>
+
+                <div>
+                    <label class="mb-2 block text-sm font-semibold text-slate-700" for="password">
+                        Password
+                    </label>
+
+                    <input
+                        id="password"
+                        v-model="password"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    :disabled="submitting"
+                    class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 font-semibold text-white hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                    {{ submitting ? 'Logging in...' : 'Login' }}
+                </button>
+
+                <p
+                    v-for="message in errors.form"
+                    :key="message"
+                    class="text-sm text-red-600"
+                >
+                    {{ message }}
+                </p>
+            </form>
+        </div>
+    </main>
 </template>
