@@ -1,39 +1,45 @@
+import { ref } from 'vue';
 import axios from 'axios';
 
-let cachedUser = undefined;
+export const currentUser = ref(null);
+let sessionChecked = false;
 
 export async function getUser(force = false) {
-    if (cachedUser !== undefined && !force) {
-        return cachedUser;
+    if (sessionChecked && !force) {
+        return currentUser.value;
     }
 
     try {
         const response = await axios.get('/user');
-        cachedUser = response.data.user;
+        currentUser.value = response.data.user;
     } catch (error) {
         if (error.response?.status === 401) {
-            cachedUser = null;
+            currentUser.value = null;
         } else {
             throw error;
         }
     }
 
-    return cachedUser;
+    sessionChecked = true;
+    return currentUser.value;
 }
 
 export async function register(values) {
     const response = await axios.post('/register', values);
-    cachedUser = response.data.user;
-    return cachedUser;
+    currentUser.value = response.data.user;
+    sessionChecked = true;
+    return currentUser.value;
 }
 
 export async function login(values) {
     const response = await axios.post('/login', values);
-    cachedUser = response.data.user;
-    return cachedUser;
+    currentUser.value = response.data.user;
+    sessionChecked = true;
+    return currentUser.value;
 }
 
 export async function logout() {
     await axios.post('/logout');
-    cachedUser = null;
+    currentUser.value = null;
+    sessionChecked = true;
 }
