@@ -104,7 +104,7 @@ onMounted(load);
         <template v-else-if="wishlist">
             <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                 <div>
-                    <p class="text-sm font-semibold text-indigo-600">Private wishlist</p>
+                    <p class="text-sm font-semibold text-emerald-600">Private wishlist</p>
                     <h1 class="mt-1 text-3xl font-bold text-slate-950">{{ wishlist.name }}</h1>
                 </div>
 
@@ -132,7 +132,7 @@ onMounted(load);
                                     :href="item.link"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="mt-1 block truncate text-sm text-indigo-600 hover:underline"
+                                    class="mt-1 block truncate text-sm text-emerald-600 hover:underline"
                                 >
                                     {{ item.link }}
                                 </a>
@@ -175,7 +175,7 @@ onMounted(load);
                                     id="item-name"
                                     v-model="itemName"
                                     required
-                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                                 >
                             </div>
 
@@ -190,7 +190,7 @@ onMounted(load);
                                     min="0"
                                     step="0.01"
                                     required
-                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                                 >
                             </div>
 
@@ -203,7 +203,7 @@ onMounted(load);
                                     v-model="itemLink"
                                     type="url"
                                     placeholder="https://..."
-                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                                 >
                             </div>
 
@@ -233,7 +233,7 @@ onMounted(load);
 
                             <button
                                 type="submit"
-                                class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 font-semibold text-white hover:bg-indigo-500"
+                                class="w-full rounded-lg bg-emerald-600 px-4 py-2.5 font-semibold text-white hover:bg-emerald-500"
                             >
                                 Add item
                             </button>
@@ -256,12 +256,12 @@ onMounted(load);
                             <input
                                 v-model="name"
                                 required
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                                class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                             >
                         </label>
 
                         <label class="mt-4 flex items-center gap-2 text-sm font-medium text-slate-700">
-                            <input v-model="isPublic" type="checkbox" class="size-4 accent-indigo-600">
+                            <input v-model="isPublic" type="checkbox" class="size-4 accent-emerald-600">
                             Publicly shareable
                         </label>
 
@@ -277,7 +277,7 @@ onMounted(load);
                             <p class="mb-2 text-sm font-medium text-slate-700">Public link</p>
                             <RouterLink
                                 :to="{ name: 'shared-wishlist', params: { token: wishlist.share_token } }"
-                                class="block truncate text-sm text-indigo-600 hover:underline"
+                                class="block truncate text-sm text-emerald-600 hover:underline"
                             >
                                 {{ publicUrl }}
                             </RouterLink>

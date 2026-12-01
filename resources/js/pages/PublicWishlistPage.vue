@@ -51,7 +51,7 @@ onMounted(load);
 
         <template v-else-if="wishlist">
             <header>
-                <p class="text-sm font-semibold text-indigo-600">Shared wishlist</p>
+                <p class="text-sm font-semibold text-emerald-600">Shared wishlist</p>
                 <h1 class="mt-1 text-4xl font-bold text-slate-950">{{ wishlist.name }}</h1>
             </header>
 
@@ -70,7 +70,7 @@ onMounted(load);
                                 :href="item.link"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="mt-1 block truncate text-sm text-indigo-600 hover:underline"
+                                class="mt-1 block truncate text-sm text-emerald-600 hover:underline"
                             >
                                 {{ item.link }}
                             </a>

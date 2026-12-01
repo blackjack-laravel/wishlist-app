@@ -6,7 +6,7 @@
 <template>
     <main class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
         <section class="max-w-3xl">
-            <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-indigo-600">
+            <p class="mb-4 text-sm font-semibold uppercase tracking-widest text-emerald-600">
                 Your next gift, organized
             </p>
 
@@ -22,7 +22,7 @@
             <div class="mt-8 flex flex-wrap gap-3">
                 <RouterLink
                     :to="{ name: 'register' }"
-                    class="rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-500"
+                    class="rounded-lg bg-emerald-600 px-5 py-3 font-semibold text-white hover:bg-emerald-500"
                 >
                     Create a wishlist
                 </RouterLink>

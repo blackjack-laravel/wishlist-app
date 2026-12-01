@@ -51,7 +51,7 @@ async function submit() {
                         v-model="name"
                         autocomplete="name"
                         required
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                     >
 
                     <p
@@ -74,7 +74,7 @@ async function submit() {
                         type="email"
                         autocomplete="email"
                         required
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                     >
 
                     <p
@@ -97,7 +97,7 @@ async function submit() {
                         type="password"
                         autocomplete="new-password"
                         required
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                     >
 
                     <p
@@ -120,14 +120,14 @@ async function submit() {
                         type="password"
                         autocomplete="new-password"
                         required
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                     >
                 </div>
 
                 <button
                     type="submit"
                     :disabled="submitting"
-                    class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 font-semibold text-white hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+                    class="w-full rounded-lg bg-emerald-600 px-4 py-2.5 font-semibold text-white hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                     {{ submitting ? 'Creating account...' : 'Register' }}
                 </button>

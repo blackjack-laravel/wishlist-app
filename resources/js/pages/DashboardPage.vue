@@ -58,7 +58,7 @@ onMounted(load);
     <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
         <div class="flex items-end justify-between gap-4">
             <div>
-                <p class="text-sm font-semibold text-indigo-600">My wishlists</p>
+                <p class="text-sm font-semibold text-emerald-600">My wishlists</p>
                 <h1 class="mt-1 text-3xl font-bold text-slate-950">My lists</h1>
             </div>
         </div>
@@ -80,7 +80,7 @@ onMounted(load);
                         v-model="name"
                         required
                         placeholder="Birthday wishlist"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
                     >
 
                     <p
@@ -93,13 +93,13 @@ onMounted(load);
                 </div>
 
                 <label class="flex items-center gap-2 pb-3 text-sm font-medium text-slate-700">
-                    <input v-model="isPublic" type="checkbox" class="size-4 accent-indigo-600">
+                    <input v-model="isPublic" type="checkbox" class="size-4 accent-emerald-600">
                     Share publicly
                 </label>
 
                 <button
                     type="submit"
-                    class="rounded-lg bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-500"
+                    class="rounded-lg bg-emerald-600 px-5 py-2.5 font-semibold text-white hover:bg-emerald-500"
                 >
                     Create
                 </button>
