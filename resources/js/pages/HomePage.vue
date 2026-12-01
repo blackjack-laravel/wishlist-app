@@ -1,3 +1,8 @@
+<script setup>
+    import { RouterLink } from 'vue-router';
+    import { currentUser } from '../auth';
+</script>
+
 <template>
     <main class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
         <section class="max-w-3xl">
@@ -22,7 +27,9 @@
                     Create a wishlist
                 </RouterLink>
 
+
                 <RouterLink
+                    v-if="!currentUser"
                     :to="{ name: 'login' }"
                     class="rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-700 hover:border-slate-400"
                 >
